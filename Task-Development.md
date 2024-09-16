@@ -1,3 +1,5 @@
+## **Primary Important goals**
+
 ### 1. **Complete Project Proposal**
 
 - Outline app features and goals
