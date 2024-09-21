@@ -1,62 +1,62 @@
-### Updating `LoginUI` to Include `onSignUp` and `onForgotPassword`
+### Updating `NewScreen` to Include `onActionOne` and `onActionTwo`
 
-To integrate the `onSignUp` and `onForgotPassword` functionalities with the router and ensure proper navigation, follow these steps:
+To integrate the `onActionOne` and `onActionTwo` functionalities with the router and ensure proper navigation, follow these steps:
 
-#### Step 1: Add `onSignUp` and `onForgotPassword` to the Component Props
+#### Step 1: Add `onActionOne` and `onActionTwo` to the Component Props
 
-In your `LoginUI` component, add the following props that will use the router to navigate to the respective pages.
+In your `NewScreen` component, add the following props that will use the router to navigate to the respective pages.
 
 ```tsx
-<LoginUI 
-  credentials={credentials}
+<NewScreen 
+  data={data}
   handleInputChange={handleInputChange}
-  handleLogin={handleLogin}
-  onSignUp={() => router.push('../SignUp/signup')}
-  onForgotPassword={() => router.push('../ForgotPassword/forgotpassword')}
+  handleSubmit={handleSubmit}
+  onActionOne={() => router.push('../ActionOnePage')}
+  onActionTwo={() => router.push('../ActionTwoPage')}
 />
 ```
 
-This will allow the component to navigate to the sign-up and forgot password pages using `router.push`.
+This will allow the component to navigate to the respective pages using `router.push`.
 
-#### Step 2: Update `LoginUIProps` Interface
+#### Step 2: Update `NewScreenProps` Interface
 
-Next, update the `LoginUIProps` interface to include `onSignUp` and `onForgotPassword` so that these functions can be passed as props.
+Next, update the `NewScreenProps` interface to include `onActionOne` and `onActionTwo` so that these functions can be passed as props.
 
 ```ts
-interface LoginUIProps {
-  credentials: {
-    username: string;
-    password: string;
+interface NewScreenProps {
+  data: {
+    fieldOne: string;
+    fieldTwo: string;
   };
-  handleInputChange: (field: 'username' | 'password', value: string) => void;
-  handleLogin: () => void;
-  onSignUp: () => void;
-  onForgotPassword: () => void;
+  handleInputChange: (field: 'fieldOne' | 'fieldTwo', value: string) => void;
+  handleSubmit: () => void;
+  onActionOne: () => void;
+  onActionTwo: () => void;
 }
 ```
 
-#### Step 3: Pass the Functions in the `LoginUI` Component
+#### Step 3: Pass the Functions in the `NewScreen` Component
 
-Ensure that you pass these props correctly in the `LoginUI` component.
+Ensure that you pass these props correctly in the `NewScreen` component.
 
 ```tsx
-export default function LoginUI({ credentials, handleInputChange, handleLogin, onSignUp, onForgotPassword }: LoginUIProps) {
+export default function NewScreen({ data, handleInputChange, handleSubmit, onActionOne, onActionTwo }: NewScreenProps) {
   // Component logic goes here
 }
 ```
 
-#### Step 4: Add Navigation for the Forgot Password Screen
+#### Step 4: Add Navigation for the New Screen
 
-To ensure that the "NewScreen" screen is properly set up in your navigation stack, add the following screen definition in your `Stack.Screen` component:
+To ensure that the screen is properly set up in your navigation stack, add the following screen definition in your `Stack.Screen` component:
 
 ```tsx
 <Stack.Screen
-  name="New"
-  options={{ title: 'New Screen' }}  // Header is hidden already
+  name="actionOne"
+  options={{ title: 'Action One' }}  // Header is hidden already
 />
 ```
 
-This ensures that the new screen is registered in the navigation stack and can be accessed when `router.push('../NewScreen/newscreen')` is called.
+This ensures that the new screen is registered in the navigation stack and can be accessed when `router.push('../ActionOnePage')` is called.
 
 ---
 
