@@ -1,7 +1,3 @@
-Here is the formatted content for a GitHub wiki page:
-
----
-
 ### Updating `LoginUI` to Include `onSignUp` and `onForgotPassword`
 
 To integrate the `onSignUp` and `onForgotPassword` functionalities with the router, follow these steps:
