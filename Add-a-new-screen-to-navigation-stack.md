@@ -56,7 +56,7 @@ To ensure that the "NewScreen" screen is properly set up in your navigation stac
 />
 ```
 
-This ensures that the forgot password screen is registered in the navigation stack and can be accessed when `router.push('../NewScreen/newscreen')` is called.
+This ensures that the new screen is registered in the navigation stack and can be accessed when `router.push('../NewScreen/newscreen')` is called.
 
 ---
 
