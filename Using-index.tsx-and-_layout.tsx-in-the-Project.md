@@ -1,7 +1,5 @@
 ## This Wiki explains how the `index.tsx` and `_layout.tsx` files are used in a project:
 
----
-
 ### Introduction
 This project follows the structure set up by Expo Router, using the `index.tsx` and `_layout.tsx` files to define the core navigation and layout for the app. These files form the foundational components for the user interface and routing within the project.
 
