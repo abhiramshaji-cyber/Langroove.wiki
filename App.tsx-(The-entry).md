@@ -1,5 +1,3 @@
-## App.tsx (The entry)
-
 ### 1. `registerRootComponent`
 
 **Function:**  
