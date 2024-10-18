@@ -1,4 +1,4 @@
-##App.tsx (The entry)
+## App.tsx (The entry)
 
 ### 1. `registerRootComponent`
 
