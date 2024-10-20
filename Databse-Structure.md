@@ -1,10 +1,22 @@
-### Structure:
-
 - **`chats` (collection)**  
   - **`chatId` (document)**: Unique chat ID, formed by combining two user IDs (e.g., `Zb3U9omAYDRtROylSIb6MlPiZTj2_ayYFbh8Frccb80et49oTYFNgXj63`).
     - **`messages` (subcollection)**: Contains all messages for this specific chat.
       - **`messageId` (document)**: A unique message.
-        - `text`: The content of the message (e.g., `"Hello"`).
-        - `sender`: The ID of the user who sent the message (e.g., `"Zb3U9omAYDRtROylSIb6MlPiZTj2"`).
-        - `recipient`: The ID of the message recipient (e.g., `"ayYFbh8Frccb80et49oTYFNgXj63"`).
+        - `text`: The content of the message.
+        - `sender`: The ID of the user who sent the message.
+        - `recipient`: The ID of the message recipient.
         - `createdAt`: Timestamp of when the message was sent.
+
+- **`users` (collection)**  
+  - **`userId` (document)**: Unique user ID, such as `YZFqUBTFfxe5DeDHnMkbGPO1j783`.
+    - `avatar`: The user's avatar URL (e.g., `"https://robohash.org/YZFqUBTFfxe5DeDHnMkbGPO1j783.png"`).
+    - `email`: The user's email (e.g., `"write4kace@gmail.com"`).
+    - `friends`: An array of user IDs representing the user's friends (e.g., `["Zb3U9omAYDRtROylSIb6MlPiZTj2", "ayYFbh8Frccb80et49oTYFNgXj63"]`).
+    - `name`: The user's name (e.g., `"Ksce"`).
+
+- **`topics` (collection)**  
+  - **`topicId` (document)**: Unique topic ID, such as `YZFqUBTFfxe5DeDHnMkbGPO1j783-1729215849581`.
+    - `createdAt`: Timestamp of when the topic was created.
+    - `description`: The content or description of the topic.
+    - `ownerId`: The ID of the user who created the topic.
+    - `ownerName`: The name of the user who created the topic.
