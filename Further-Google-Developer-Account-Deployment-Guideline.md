@@ -2,7 +2,7 @@
 
 ### **Overview**
 
-This guide provides the steps for deploying the **Langroove** app to the Google Play Store through the **Play Console** on the `worksofabhiram` developer account. The process involves uploading an Android App Bundle (AAB), setting up app details, and managing version control.
+This guide provides a bit more descriptive steps for deploying the **Langroove** app to the Google Play Store through the **Play Console** on the `worksofabhiram` developer account. The process involves uploading an Android App Bundle (AAB), setting up app details, and managing version control.
 
 ### **Requirements**
 - **Google Play Developer Account** (`worksofabhiram`)
