@@ -1,5 +1,3 @@
-### **Basic Requirements for Deploying Langroove App on Google Play Store**
-
 This list covers the essential requirements needed to deploy the **Langroove** app on the Google Play Store.
 
 ---
