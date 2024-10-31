@@ -58,6 +58,8 @@ This list covers the essential requirements needed to deploy the **Langroove** a
 
 ### **6.1 Internal Testing**
 - **Testing Tracks**: Use **Internal Testing** on the Play Console to validate the app before public release.
+[More Details on Internal Testing](https://github.com/abhiram-shaji/Langroove/wiki/Testing-and-Verification:-Internal-Testing-Guide-for-Langroove)
+
 
 --- 
 
