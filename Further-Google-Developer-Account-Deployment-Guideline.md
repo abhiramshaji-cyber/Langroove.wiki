@@ -107,7 +107,3 @@ For future updates:
 - Follow the above steps to upload and publish the new version.
 
 ---
-
-## **Future Notes**
-- Use the **Play Console’s Internal Testing Track** to preview updates before production.
----
