@@ -1,3 +1,5 @@
+Note: Currently, Langroove isn’t published on the Play Store due to concerns about Firebase request limits on the free Spark plan, which is reserved for development purposes.
+
 This list covers the essential requirements needed to deploy the **Langroove** app on the Google Play Store.
 
 ---
