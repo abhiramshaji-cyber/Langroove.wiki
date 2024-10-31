@@ -35,7 +35,7 @@ This list covers the essential requirements needed to deploy the **Langroove** a
 - **Feature Graphic**: 1024 x 500 px feature graphic.
 - **Screenshots**: Minimum 2 screenshots for each supported screen orientation.
 
-[You can Find a little bit extra help on google developer account and deployment here](https://github.com/abhiram-shaji/Langroove/wiki/Further-Google-Developer-Account-&-Deployment-Guideline)
+[More on google developer account and deployment here](https://github.com/abhiram-shaji/Langroove/wiki/Further-Google-Developer-Account-&-Deployment-Guideline)
 
 ---
 
@@ -64,7 +64,7 @@ This list covers the essential requirements needed to deploy the **Langroove** a
 ### **6.1 Internal Testing**
 - **Testing Tracks**: Use **Internal Testing** on the Play Console to validate the app before public release.
 
-[More Details on Internal Testing](https://github.com/abhiram-shaji/Langroove/wiki/Testing-and-Verification:-Internal-Testing-Guide-for-Langroove)
+[More on Internal Testing](https://github.com/abhiram-shaji/Langroove/wiki/Testing-and-Verification:-Internal-Testing-Guide-for-Langroove)
 
 
 --- 
