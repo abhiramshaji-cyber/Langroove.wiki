@@ -13,6 +13,7 @@ This list covers the essential requirements needed to deploy the **Langroove** a
 ### **2.1 App Bundle (AAB) Format**
 - **Build Format**: Apps for the Play Store must be in **Android App Bundle (AAB)** format (not APK).
 - **Build Artifacts**: Ensure a properly signed `.aab` file is generated for each release.
+
 [How to Make a Production Build in Expo for Android App Bundle - aab](https://github.com/abhiram-shaji/Langroove/wiki/How-to-Make-a-Production-Build-in-Expo-for-Android-App-Bundle-(AAB))
 
 
@@ -62,6 +63,7 @@ This list covers the essential requirements needed to deploy the **Langroove** a
 
 ### **6.1 Internal Testing**
 - **Testing Tracks**: Use **Internal Testing** on the Play Console to validate the app before public release.
+
 [More Details on Internal Testing](https://github.com/abhiram-shaji/Langroove/wiki/Testing-and-Verification:-Internal-Testing-Guide-for-Langroove)
 
 
