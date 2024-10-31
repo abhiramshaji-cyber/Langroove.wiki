@@ -61,7 +61,7 @@ Provide brief release notes to explain what’s included in this internal test b
 
 ## **8. Test and Provide Feedback**
 
-Internal testers can now access the app through the **Play Store** using the provided link in their invitation email. They can download the app, test it, and report any issues or feedback before a public release.
+You can now access the app through the **Play Store** using the provided link in invitation email. You can download the app, test it, and report any issues or feedback before a public release.
 
 ---
 
