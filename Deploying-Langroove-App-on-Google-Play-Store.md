@@ -13,6 +13,8 @@ This list covers the essential requirements needed to deploy the **Langroove** a
 ### **2.1 App Bundle (AAB) Format**
 - **Build Format**: Apps for the Play Store must be in **Android App Bundle (AAB)** format (not APK).
 - **Build Artifacts**: Ensure a properly signed `.aab` file is generated for each release.
+[How to Make a Production Build in Expo for Android App Bundle - aab](https://github.com/abhiram-shaji/Langroove/wiki/How-to-Make-a-Production-Build-in-Expo-for-Android-App-Bundle-(AAB))
+
 
 ### **2.2 Versioning**
 - **Version Code**: Each release must have a unique integer **version code** (e.g., `4`).
