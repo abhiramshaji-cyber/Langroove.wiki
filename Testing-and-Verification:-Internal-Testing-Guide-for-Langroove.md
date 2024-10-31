@@ -1,4 +1,4 @@
-This guide outlines the steps for setting up **Internal Testing** on the Google Play Console. This testing track allows developers to validate and test the **Langroove** app before releasing it to a wider audience, ensuring that it functions as expected and meets all requirements.
+This guide outlines the steps for setting up **Internal Testing** on the Google Play Console. This testing track allows me/future developers to validate and test the **Langroove** app before releasing it to a wider audience, ensuring that it functions as expected and meets all requirements.
 
 ---
 
