@@ -99,11 +99,3 @@ Complete the **Content Rating** questionnaire to determine the appropriate ratin
 2. Once approved, go to **Production > Start Rollout to Production** and click **Confirm** to release the app on the Play Store.
 
 ---
-
-### **Version Control and Updates**
-
-For future updates:
-- **Increment the version code** (e.g., from `4` to `5`) and **update the version name** (e.g., `1.0.0` to `1.0.1`).
-- Follow the above steps to upload and publish the new version.
-
----
