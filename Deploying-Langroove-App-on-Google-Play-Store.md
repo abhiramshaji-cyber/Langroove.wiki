@@ -32,7 +32,7 @@ This list covers the essential requirements needed to deploy the **Langroove** a
 - **Feature Graphic**: 1024 x 500 px feature graphic.
 - **Screenshots**: Minimum 2 screenshots for each supported screen orientation.
 
-[You can Find a little bit extra help on google developer account and depoloyment here](https://github.com/abhiram-shaji/Langroove/wiki/Further-Google-Developer-Account-&-Deployment-Guideline)
+[You can Find a little bit extra help on google developer account and deployment here](https://github.com/abhiram-shaji/Langroove/wiki/Further-Google-Developer-Account-&-Deployment-Guideline)
 
 ---
 
