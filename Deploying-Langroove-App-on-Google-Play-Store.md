@@ -1,7 +1,8 @@
 Note: Currently, Langroove isn’t published on the Play Store due to concerns about Firebase request limits on the free Spark plan, which is reserved for development purposes.
----
+
 
 # This list covers the essential requirements needed to deploy the **Langroove** app on the Google Play Store.
+---
 ## **1. Google Play Developer Account**
 - **Account Requirement**: A **Google Play Developer Account** is required, with a one-time registration fee of **$25 USD**.
 - **Account Access**: Use the `worksofabhiram` developer account for app publishing and management.
