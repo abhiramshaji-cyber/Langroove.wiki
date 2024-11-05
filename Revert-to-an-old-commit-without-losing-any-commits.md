@@ -1,4 +1,4 @@
-## I'm using the branch translation-api and commit ID 847150955a102f456f296141a5ff5111009ebadb for this example,
+### I'm using the branch translation-api and commit ID 847150955a102f456f296141a5ff5111009ebadb for this example,
 
 
 1. **Switch to the `translation-api` branch**:
