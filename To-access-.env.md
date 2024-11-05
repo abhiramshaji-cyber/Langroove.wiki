@@ -1,3 +1,3 @@
 import Constants from 'expo-constants';
 
-const apiKey = Constants.manifest.extra.googleTranslateApiKey;
+const GOOGLE_APPLICATION_CREDENTIALS = Constants.manifest.extra.GOOGLE_APPLICATION_CREDENTIALS;
