@@ -1,0 +1,1 @@
+Request: POST https://libretranslate.com/translate {"q":"hello","source":"en","target":"es","api_key":"xxxx-xxx-xxxx-xxx"}
