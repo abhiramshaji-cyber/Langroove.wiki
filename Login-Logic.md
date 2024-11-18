@@ -1,141 +1,180 @@
-### 1. **`useLogin` Hook**
+# Developer Documentation: `useLogin` Hook
 
-**Function:**  
-This custom hook manages user login functionality using Firebase Authentication.
-
-**Example:**  
-```javascript
-const { credentials, loading, handleInputChange, handleLogin, navigateToSignUp, navigateToForgotPassword } = useLogin();
-```
-This allows you to use login logic and state management in a component.
+This documentation outlines the implementation and functionality of the `useLogin` hook, which handles user login, validation, and navigation in a Firebase-authenticated React Native application.
 
 ---
 
-### 2. **State Management with `useState`**
+## Overview
 
-**Function:**  
-This hook manages the state of user credentials, loading status, and login status.
-
-**Example:**  
-```javascript
-const [credentials, setCredentials] = useState<Credentials>({
-  username: '',
-  password: '',
-});
-```
-Here, `credentials` starts with empty fields for username and password.
+The `useLogin` hook provides:
+1. State management for user credentials and error handling.
+2. Login functionality using Firebase Authentication.
+3. Navigation to related screens like SignUp and ForgotPassword.
+4. Email verification handling for unverified accounts.
 
 ---
 
-### 3. **`handleInputChange` Function**
+## Features and Functionality
 
-**Function:**  
-This function updates the state for the username and password fields.
+### 1. **State Management**
 
-**Example:**  
-```javascript
-const handleInputChange = (field: keyof Credentials, value: string) => {
-  setCredentials((prev) => ({ ...prev, [field]: value }));
-};
-```
-When you change an input field, this updates the corresponding value in `credentials`.
+#### Purpose
+- Manages user input (`email`, `password`) and tracks the loading state and error messages.
 
----
+#### Implementation
 
-### 4. **`handleLogin` Function**
+1. **State Variables**:
+   - `credentials`: Stores the user's email and password.
+   - `loading`: Tracks the loading state during the login process.
+   - `error`: Stores error messages for validation and authentication failures.
 
-**Function:**  
-This function manages the login process, including validation and Firebase authentication.
+2. **Code Snippet**:
+   ```typescript
+   const [credentials, setCredentials] = useState<Credentials>({ email: '', password: '' });
+   const [loading, setLoading] = useState(false);
+   const [error, setError] = useState('');
+   ```
 
-**Example:**  
-```javascript
-const handleLogin = async () => {
-  // Code for login logic
-};
-```
-This function:
-- Validates the input fields.
-- Attempts to sign in the user with Firebase.
-- Shows success or error messages based on the result.
+3. **Input Handling**:
+   - `handleInputChange` updates the `credentials` state and clears errors when the user types.
 
----
-
-### 5. **Validation Checks**
-
-**Function:**  
-Before attempting to log in, the function checks if both fields are filled.
-
-**Example:**  
-```javascript
-if (!username || !password) {
-  Alert.alert('Error', 'Please fill out both fields');
-  return;
-}
-```
-This ensures that users provide both username and password before proceeding.
+   ```typescript
+   const handleInputChange = (field: keyof Credentials, value: string) => {
+     setCredentials((prev) => ({ ...prev, [field]: value }));
+     setError(''); // Clear error when user types
+   };
+   ```
 
 ---
 
-### 6. **Firebase Login**
+### 2. **Field Validation**
 
-**Function:**  
-This part attempts to log in the user using Firebase Authentication.
+#### Purpose
+- Ensures that both the email and password fields are filled before proceeding with login.
 
-**Example:**  
-```javascript
-await signInWithEmailAndPassword(auth, username, password);
-```
-This line tries to authenticate the user with the provided username and password.
+#### Implementation
 
----
+1. **Functionality**:
+   - Validates that `email` and `password` are non-empty.
+   - Displays an error message if validation fails.
 
-### 7. **Error Handling**
-
-**Function:**  
-If any error occurs during the login process, it is caught and displayed.
-
-**Example:**  
-```javascript
-} catch (error: any) {
-  Alert.alert('Login Failed', error.message);
-}
-```
-This sets an alert to inform the user of any login issues.
+2. **Code Snippet**:
+   ```typescript
+   const validateFields = (): boolean => {
+     if (!credentials.email || !credentials.password) {
+       setError('Email and password should not be empty');
+       return false;
+     }
+     return true;
+   };
+   ```
 
 ---
 
-### 8. **Navigation After Login**
+### 3. **Login with Firebase**
 
-**Function:**  
-After a successful login, the app navigates to the Feed screen.
+#### Purpose
+- Authenticates the user using Firebase's `signInWithEmailAndPassword` method.
+- Handles scenarios for unverified email accounts and redirects appropriately.
 
-**Example:**  
-```javascript
-useEffect(() => {
-  if (loggedIn) {
-    navigation.navigate('Feed');
-  }
-}, [loggedIn, navigation]);
-```
-This listens for changes in the `loggedIn` state and navigates accordingly.
+#### Implementation
+
+1. **Functionality**:
+   - Attempts to sign in the user.
+   - If the email is unverified:
+     - Sends a verification email.
+     - Redirects to the `WaitingForVerification` screen.
+   - Navigates to the `Feed` screen upon successful login and verification.
+
+2. **Code Snippet**:
+   ```typescript
+   const handleLogin = async () => {
+     if (!validateFields()) return;
+
+     setLoading(true);
+
+     try {
+       const userCredential = await signInWithEmailAndPassword(auth, credentials.email, credentials.password);
+       const user = userCredential.user;
+
+       if (!user.emailVerified) {
+         await sendEmailVerification(user);
+         setError('Email not verified. Please check your email and verify your account.');
+         navigation.reset({
+           index: 0,
+           routes: [{ name: 'WaitingForVerification' }],
+         });
+         return;
+       }
+
+       navigation.navigate('TabScreens', { screen: 'Feed' });
+     } catch (error: any) {
+       const errorMessage = getErrorMessage(error.code);
+       setError(errorMessage);
+     } finally {
+       setLoading(false);
+     }
+   };
+   ```
+
+3. **Process**:
+   - Validates fields before proceeding.
+   - Handles authentication errors using a custom error mapping (`useFirebaseAuthErrors`).
+   - Manages unverified email cases by sending a verification email and redirecting to the appropriate screen.
 
 ---
 
-### 9. **Navigation Handlers**
+### 4. **Navigation**
 
-**Function:**  
-These functions handle navigation to the sign-up and forgot password screens.
+#### Purpose
+- Provides navigation to related screens like `SignUp` and `ForgotPassword`.
 
-**Examples:**  
-```javascript
-const navigateToSignUp = () => {
-  navigation.navigate('SignUp');
-};
+#### Implementation
 
-const navigateToForgotPassword = () => {
-  navigation.navigate('ForgotPassword');
-};
-```
-These functions allow users to go to different screens if they need to sign up or reset their password.
+1. **Functionality**:
+   - Navigates to `SignUp` or `ForgotPassword` using React Navigation's `navigate` method.
+
+2. **Code Snippets**:
+   ```typescript
+   const navigateToSignUp = () => {
+     navigation.navigate('SignUp');
+   };
+
+   const navigateToForgotPassword = () => {
+     navigation.navigate('ForgotPassword');
+   };
+   ```
 
 ---
+
+## Key Properties and Methods
+
+| Property/Method               | Description                                                                 |
+|-------------------------------|-----------------------------------------------------------------------------|
+| `credentials`                 | Stores user email and password.                                            |
+| `loading`                     | Indicates whether the login process is ongoing.                            |
+| `error`                       | Stores a single error message for UI feedback.                             |
+| `handleInputChange(field, value)` | Updates the specified credential field and clears errors.                   |
+| `handleLogin()`               | Authenticates the user, manages unverified emails, and handles navigation.  |
+| `navigateToSignUp()`          | Redirects to the `SignUp` screen.                                           |
+| `navigateToForgotPassword()`  | Redirects to the `ForgotPassword` screen.                                   |
+
+---
+
+## Error Handling
+
+- **Validation Errors**:
+  - Displays "Email and password should not be empty" if fields are left blank.
+- **Authentication Errors**:
+  - Uses `useFirebaseAuthErrors` to map Firebase error codes to user-friendly messages.
+- **Unverified Email**:
+  - Sends a verification email and redirects to the `WaitingForVerification` screen with an error message.
+
+---
+
+## Notes
+
+- Firebase automatically handles user sessions after successful login.
+- The `reset` method is used instead of `replace` to clear the navigation stack when redirecting to `WaitingForVerification`.
+
+For further configuration or troubleshooting, consult the [Firebase Authentication Documentation](https://firebase.google.com/docs/auth).
